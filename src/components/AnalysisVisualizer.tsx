@@ -1,11 +1,10 @@
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { useToast } from '@/hooks/use-toast';
-import { RepoAnalysis } from '../utils/mockData';
-import { analyzeRepository } from '../utils/analyze';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
 import OnboardingReport from './OnboardingReport';
+import { useGithubAnalysis } from '../hooks/useGithubAnalysis';
 
 interface AnalysisVisualizerProps {
   repoUrl: string;
@@ -13,40 +12,31 @@ interface AnalysisVisualizerProps {
 }
 
 const AnalysisVisualizer: React.FC<AnalysisVisualizerProps> = ({ repoUrl, onBack }) => {
-  const [analysis, setAnalysis] = useState<RepoAnalysis | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { loading, error, analysis, analyzeRepository } = useGithubAnalysis();
   const { toast } = useToast();
   
-  useEffect(() => {
+  React.useEffect(() => {
     const fetchAnalysis = async () => {
       try {
-        setLoading(true);
-        setError(null);
+        const result = await analyzeRepository(repoUrl);
         
-        // In a real implementation, this would connect to GitHub API
-        // and analyze the actual repository
-        const analysisResult = await analyzeRepository(repoUrl);
-        
-        setAnalysis(analysisResult);
-        toast({
-          title: "Analysis complete",
-          description: "Repository analysis has completed successfully.",
-        });
+        if (result) {
+          toast({
+            title: "Analysis complete",
+            description: "Repository analysis has completed successfully.",
+          });
+        }
       } catch (err) {
-        setError("Failed to analyze repository. Please try again.");
         toast({
           title: "Analysis failed",
           description: "There was an error analyzing the repository.",
           variant: "destructive",
         });
-      } finally {
-        setLoading(false);
       }
     };
     
     fetchAnalysis();
-  }, [repoUrl, toast]);
+  }, [repoUrl, toast, analyzeRepository]);
   
   if (loading) {
     return (

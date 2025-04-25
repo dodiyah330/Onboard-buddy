@@ -3,7 +3,7 @@ import React from 'react';
 import { FileCode } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { CodePath } from '../utils/mockData';
+import { CodePathAnalysis as CodePath } from '../services/githubService';
 
 interface CodePathAnalysisProps {
   paths: CodePath[];
@@ -16,7 +16,7 @@ const CodePathAnalysis: React.FC<CodePathAnalysisProps> = ({ paths }) => {
         <CardTitle className="text-lg font-medium">Critical Code Paths</CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
-        {paths.map((path, index) => (
+        {paths.map((path) => (
           <div key={path.name} className="space-y-3">
             <div className="flex justify-between items-center">
               <div className="flex items-center space-x-2">

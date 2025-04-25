@@ -1,10 +1,10 @@
 
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArchitectureComponent } from '../utils/mockData';
+import { ArchComponent } from '../services/githubService';
 
 interface ArchitectureOverviewProps {
-  components: ArchitectureComponent[];
+  components: ArchComponent[];
 }
 
 const ArchitectureOverview: React.FC<ArchitectureOverviewProps> = ({ components }) => {
@@ -17,7 +17,7 @@ const ArchitectureOverview: React.FC<ArchitectureOverviewProps> = ({ components 
         <div className="relative p-4 rounded-md border border-gray-800 bg-secondary/20">
           {/* Simple architecture diagram */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {components.map((component, index) => (
+            {components.map((component) => (
               <Card key={component.name} className="border-dashed border-gray-700 bg-transparent">
                 <CardContent className="p-3">
                   <h3 className="text-sm font-medium mb-1">{component.name}</h3>

@@ -14,7 +14,7 @@ const RepoConnector: React.FC<RepoConnectorProps> = ({ onConnect }) => {
   const [isValid, setIsValid] = useState(true);
 
   const validateUrl = (url: string) => {
-    // Simple GitHub URL validation
+    // GitHub URL validation
     const githubRegex = /^(https?:\/\/)?(www\.)?github\.com\/[\w-]+\/[\w.-]+\/?$/;
     return githubRegex.test(url);
   };
@@ -40,7 +40,7 @@ const RepoConnector: React.FC<RepoConnectorProps> = ({ onConnect }) => {
     }
   };
 
-  // Example repos the user can quickly select
+  // Popular open source repos for easy testing
   const exampleRepos = [
     {
       name: "react",
