@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
@@ -12,31 +12,34 @@ interface AnalysisVisualizerProps {
 }
 
 const AnalysisVisualizer: React.FC<AnalysisVisualizerProps> = ({ repoUrl, onBack }) => {
-  const { loading, error, analysis, analyzeRepository } = useGithubAnalysis();
+  const { loading, error, analysis, analyzeRepository, analyzedRepoUrl } = useGithubAnalysis();
   const { toast } = useToast();
   
-  React.useEffect(() => {
-    const fetchAnalysis = async () => {
-      try {
-        const result = await analyzeRepository(repoUrl);
-        
-        if (result) {
+  useEffect(() => {
+    // Only analyze if we haven't already analyzed this repo
+    if (repoUrl !== analyzedRepoUrl) {
+      const fetchAnalysis = async () => {
+        try {
+          const result = await analyzeRepository(repoUrl);
+          
+          if (result) {
+            toast({
+              title: "Analysis complete",
+              description: "Repository analysis has completed successfully.",
+            });
+          }
+        } catch (err) {
           toast({
-            title: "Analysis complete",
-            description: "Repository analysis has completed successfully.",
+            title: "Analysis failed",
+            description: "There was an error analyzing the repository.",
+            variant: "destructive",
           });
         }
-      } catch (err) {
-        toast({
-          title: "Analysis failed",
-          description: "There was an error analyzing the repository.",
-          variant: "destructive",
-        });
-      }
-    };
-    
-    fetchAnalysis();
-  }, [repoUrl, toast, analyzeRepository]);
+      };
+      
+      fetchAnalysis();
+    }
+  }, [repoUrl, analyzedRepoUrl, toast, analyzeRepository]);
   
   if (loading) {
     return (
